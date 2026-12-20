@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Isaque Costa Lemes — Mecânica e Manutenção</title>
+<meta name="description" content="Currículo profissional de Isaque Costa Lemes: mecânica industrial, manutenção eletromecânica, elevadores e Engenharia Mecatrônica.">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+:root{
+  --bg:#f5f5f7;--white:#ffffff;--black:#000000;--ink:#1d1d1f;
+  --gray:#6e6e73;--line:#d2d2d7;--blue:#0071e3;--blue-hover:#0077ed;
+  --link:#0066cc;--green:#248a3d;--radius:28px;
+  --ease:cubic-bezier(.28,.11,.32,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--white);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:17px;line-height:1.47;letter-spacing:-.022em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+::selection{background:var(--blue);color:#fff}
+a{color:var(--link);text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid rgba(0,113,227,.55);outline-offset:3px;border-radius:8px}
+img{max-width:100%}
+.wrap{width:min(1024px,calc(100% - 44px));margin-inline:auto}
+.wrap-wide{width:min(1200px,calc(100% - 44px));margin-inline:auto}
+
+/* barra de navegação translúcida */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:50;height:52px;
+  background:rgba(251,251,253,.72);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  backdrop-filter:saturate(180%) blur(20px);
+  transition:box-shadow .4s var(--ease),background .4s var(--ease);
+}
+.nav.scrolled{box-shadow:0 1px 0 rgba(0,0,0,.08);background:rgba(251,251,253,.86)}
+.nav-inner{
+  width:min(1024px,calc(100% - 44px));margin-inline:auto;height:52px;
+  display:flex;align-items:center;justify-content:space-between;gap:28px;
+}
+.nav-name{font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+.nav-links{display:flex;align-items:center;gap:34px}
+.nav-links a{font-size:12.5px;color:rgba(29,29,31,.82);transition:color .25s}
+.nav-links a:hover{color:#000}
+.nav-cta{
+  background:var(--blue);color:#fff!important;font-size:12.5px;font-weight:500;
+  padding:6px 15px;border-radius:980px;transition:background .25s,transform .25s var(--ease);
+}
+.nav-cta:hover{background:var(--blue-hover)}
+.nav-cta:active{transform:scale(.96)}
+
+/* botões em pílula */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;padding:11px 24px;border-radius:980px;border:1px solid transparent;
+  font-size:16px;font-weight:500;letter-spacing:-.01em;
+  transition:background .25s,color .25s,transform .3s var(--ease),box-shadow .3s var(--ease);
+}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--blue-hover);box-shadow:0 10px 28px rgba(0,113,227,.32)}
+.btn.outline{border-color:var(--blue);color:var(--blue);background:transparent}
+.btn.outline:hover{background:var(--blue);color:#fff}
+.btn .chev{font-weight:400;transition:transform .3s var(--ease)}
+.btn:hover .chev{transform:translateX(3px)}
+.actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+
+/* animações de entrada */
+.js .reveal{opacity:0;transform:translateY(44px) scale(.985);filter:blur(6px);
+  transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);
+  transition-delay:var(--d,0s);will-change:opacity,transform}
+.js .reveal.in{opacity:1;transform:none;filter:none}
+.js .hero-anim{opacity:0;transform:translateY(34px);filter:blur(10px);
+  animation:heroIn 1.15s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes heroIn{to{opacity:1;transform:none;filter:none}}
+
+/* abertura */
+.hero{background:var(--bg);padding:118px 0 0;text-align:center;overflow:hidden}
+.hero .eyebrow{margin:0;font-size:19px;font-weight:600;color:#b64400;letter-spacing:-.01em}
+.hero h1{
+  margin:8px auto 0;max-width:12ch;
+  font-size:clamp(52px,9vw,96px);line-height:1.02;font-weight:700;letter-spacing:-.028em;
+}
+.hero .tagline{
+  margin:18px auto 0;max-width:26ch;
+  font-size:clamp(24px,3.6vw,36px);line-height:1.16;font-weight:600;letter-spacing:-.02em;
+}
+.hero .tagline .dim{color:var(--gray)}
+.hero .summary{margin:20px auto 0;max-width:62ch;color:var(--gray);font-size:18px}
+.hero .summary strong{color:var(--ink);font-weight:600}
+.hero .actions{margin-top:30px}
+.hero .contact-line{margin-top:18px;font-size:14.5px;color:var(--gray);display:flex;flex-wrap:wrap;gap:6px 26px;justify-content:center}
+.hero .contact-line a:hover{text-decoration:underline}
+
+.hero-meta{margin-top:36px;padding-bottom:72px}
+.hero-chips{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 17px;border-radius:980px;font-size:14px;font-weight:600;color:var(--ink);
+  background:var(--white);
+  box-shadow:0 2px 12px rgba(0,0,0,.07);
+}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.scroll-hint{
+  margin:34px auto 0;width:26px;height:42px;border:2px solid #b9b9bf;border-radius:14px;position:relative;
+}
+.scroll-hint::after{
+  content:"";position:absolute;left:50%;top:8px;width:5px;height:9px;margin-left:-2.5px;
+  border-radius:3px;background:#86868b;animation:hint 2.2s var(--ease) infinite;
+}
+@keyframes hint{0%{transform:translateY(0);opacity:1}55%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:0}}
+
+/* dados-chave */
+.facts-section{background:var(--white);padding:84px 0 8px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0}
+.fact{background:var(--bg);border-radius:var(--radius);padding:28px 26px;min-height:168px;
+  display:flex;flex-direction:column;justify-content:flex-end}
+.fact dt{order:2;margin-top:10px;font-size:14px;color:var(--gray);line-height:1.4}
+.fact dd{order:1;margin:0;font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.12}
+.fact dd span{display:block;margin-top:6px;font-size:14.5px;font-weight:500;color:var(--gray);letter-spacing:-.01em}
+
+/* cabeçalhos de seção */
+section{scroll-margin-top:64px}
+.sec-head{max-width:760px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head .kicker{margin:0 0 10px;font-size:17px;font-weight:600;color:var(--blue)}
+.sec-head h2{margin:0;font-size:clamp(38px,5.6vw,60px);line-height:1.06;font-weight:700;letter-spacing:-.026em}
+.sec-head .sub{margin:16px 0 0;font-size:20px;line-height:1.35;color:var(--gray);font-weight:500}
+.grad{
+  background:linear-gradient(94deg,#0090ff,#a259ff 52%,#ff5e8a);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+/* perfil: seção escura, texto que acende na rolagem */
+.profile{background:var(--black);color:#f5f5f7;margin-top:84px;padding:120px 0 128px}
+.profile .kicker{color:#2997ff}
+.scrub{
+  margin:34px 0 0;max-width:22ch;
+  font-size:clamp(34px,5.4vw,58px);line-height:1.14;font-weight:700;letter-spacing:-.024em;
+}
+.scrub .w{opacity:.22;transition:opacity .18s linear}
+.scrub .w.lit{opacity:1}
+.profile .more{margin:38px 0 0;max-width:62ch;font-size:19px;color:#a1a1a6}
+.profile .more strong{color:#f5f5f7;font-weight:600}
+
+/* experiência */
+.experience{padding:110px 0 30px;background:var(--white)}
+.jobs{margin-top:56px;display:grid;gap:20px}
+.job{
+  background:var(--bg);border-radius:36px;padding:clamp(30px,5vw,52px);
+  display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(24px,5vw,64px);
+}
+.job.dark{background:#161617;color:#f5f5f7}
+.job .period{font-size:15px;font-weight:600;color:var(--gray);margin:0}
+.job.dark .period{color:#a1a1a6}
+.badge{
+  display:inline-flex;align-items:center;gap:7px;margin-top:14px;
+  padding:5px 13px;border-radius:980px;font-size:13px;font-weight:600;
+  background:rgba(36,138,61,.13);color:var(--green);
+}
+.job.dark .badge{background:rgba(48,209,88,.16);color:#30d158}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.job h3{margin:0;font-size:clamp(26px,3.4vw,34px);line-height:1.12;font-weight:700;letter-spacing:-.022em}
+.job .company{margin:8px 0 0;font-size:18px;font-weight:600;color:var(--blue)}
+.job.dark .company{color:#2997ff}
+.job ul{margin:20px 0 0;padding:0;list-style:none;color:var(--gray);font-size:16.5px}
+.job.dark ul{color:#a1a1a6}
+.job li{padding:7px 0 7px 24px;position:relative;border-top:1px solid rgba(0,0,0,.07)}
+.job.dark li{border-top-color:rgba(255,255,255,.12)}
+.job li:first-child{border-top:0}
+.job li::before{content:"";position:absolute;left:2px;top:16px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.job.dark li::before{background:#2997ff}
+
+/* competências */
+.skills{background:var(--bg);margin-top:90px;padding:110px 0 116px}
+.comp-grid{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.comp{
+  background:var(--white);border-radius:36px;padding:clamp(30px,4.5vw,46px);
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+}
+.comp:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,0,0,.10)}
+.comp .icon{width:44px;height:44px;color:var(--blue);margin-bottom:22px}
+.comp .icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.comp h3{margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em}
+.comp ul{margin:16px 0 0;padding:0;list-style:none;color:var(--gray);font-size:16.5px}
+.comp li{padding:6px 0}
+.comp-note{margin:36px auto 0;max-width:64ch;text-align:center;color:var(--gray);font-size:17px}
+
+/* formação */
+.education{padding:110px 0 30px;background:var(--white)}
+.rows{margin-top:52px;background:var(--bg);border-radius:36px;padding:12px clamp(24px,4.5vw,48px)}
+.row{
+  display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:26px;align-items:center;
+  padding:26px 0;border-top:1px solid var(--line);
+}
+.row:first-child{border-top:0}
+.row .year{font-size:15px;font-weight:600;color:var(--gray)}
+.row h3{margin:0;font-size:20px;font-weight:700;letter-spacing:-.018em;line-height:1.25}
+.row p{margin:3px 0 0;color:var(--gray);font-size:15.5px}
+.status{
+  justify-self:end;padding:5px 14px;border-radius:980px;font-size:13px;font-weight:600;white-space:nowrap;
+  background:rgba(0,0,0,.06);color:var(--gray);
+}
+.status.ongoing{background:rgba(0,113,227,.12);color:var(--blue)}
+
+/* cursos e idiomas */
+.courses{padding:90px 0 116px;background:var(--white)}
+.course-grid{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.course{background:var(--bg);border-radius:var(--radius);padding:30px 28px;min-height:196px;
+  display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.course:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,0,0,.10)}
+.course .tag{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.01em}
+.course h3{margin:12px 0 0;font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.018em}
+.course p{margin:8px 0 18px;color:var(--gray);font-size:15px}
+.course .status{margin-top:auto;align-self:flex-start;justify-self:auto}
+.langs{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.lang{background:#161617;color:#f5f5f7;border-radius:var(--radius);padding:34px 32px;
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.lang h3{margin:0;font-size:28px;font-weight:700;letter-spacing:-.02em}
+.lang p{margin:0;color:#a1a1a6;font-size:17px;font-weight:500;white-space:nowrap}
+
+/* contato */
+.contact{background:var(--black);color:#f5f5f7;padding:128px 0 110px;text-align:center}
+.contact .kicker{margin:0 0 12px;font-size:17px;font-weight:600;color:#2997ff}
+.contact h2{margin:0 auto;max-width:16ch;font-size:clamp(42px,6.4vw,72px);line-height:1.05;font-weight:700;letter-spacing:-.028em}
+.contact .lead{margin:20px auto 0;max-width:54ch;color:#a1a1a6;font-size:19px}
+.contact .actions{margin-top:36px}
+.contact .btn.outline{border-color:#2997ff;color:#2997ff}
+.contact .btn.outline:hover{background:#2997ff;color:#fff}
+.contact .btn.ghost{color:#f5f5f7;background:rgba(255,255,255,.12)}
+.contact .btn.ghost:hover{background:rgba(255,255,255,.2)}
+.contact-details{
+  margin:64px auto 0;max-width:820px;padding-top:36px;border-top:1px solid rgba(255,255,255,.16);
+  display:flex;flex-wrap:wrap;justify-content:center;gap:18px 64px;font-size:16px;
+}
+.contact-details div span{display:block;font-size:13px;font-weight:600;color:#86868b;margin-bottom:4px}
+.contact-details a{color:#f5f5f7}
+.contact-details a:hover{color:#2997ff}
+
+footer{background:var(--bg);color:var(--gray);font-size:13px;padding:26px 0 34px}
+footer .line{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+#toast{
+  position:fixed;left:50%;z-index:60;
+  bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,18px) scale(.96);opacity:0;pointer-events:none;
+  background:rgba(29,29,31,.88);color:#f5f5f7;font-size:14.5px;font-weight:600;
+  padding:12px 22px;border-radius:980px;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  transition:opacity .35s var(--ease),transform .35s var(--ease);
+}
+#toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+
+/* telas menores */
+@media (max-width:900px){
+  .facts{grid-template-columns:1fr 1fr}
+  .course-grid{grid-template-columns:1fr 1fr}
+  .job{grid-template-columns:1fr;gap:16px}
+  .badge{margin-top:10px}
+}
+@media (max-width:720px){
+  .nav-links a:not(.nav-cta){display:none}
+  .nav-links{gap:0}
+  .hero{padding-top:96px}
+  .hero-meta{padding-bottom:60px}
+  .hero-chips{gap:8px}
+  .chip{font-size:13px;padding:8px 14px}
+  .comp-grid,.langs{grid-template-columns:1fr}
+  .row{grid-template-columns:minmax(0,1fr) auto;gap:8px 18px}
+  .row .year{grid-column:1}
+  .row>div{grid-column:1}
+  .row .status{grid-column:2;grid-row:1 / span 2;align-self:center}
+  .actions .btn{flex:1 1 auto}
+  .profile{padding:88px 0 96px}
+  .experience,.education{padding-top:84px}
+  .skills{padding:84px 0 92px}
+  .courses{padding:72px 0 92px}
+  .contact{padding:96px 0 88px}
+}
+@media (max-width:480px){
+  .facts{grid-template-columns:1fr}
+  .fact{min-height:0}
+  .course-grid{grid-template-columns:1fr}
+  .course{min-height:0}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important;transition-delay:0s!important}
+  .js .reveal,.js .hero-anim{opacity:1;transform:none;filter:none}
+  .scrub .w{opacity:1}
+  .scroll-hint{display:none}
+}
+@media print{
+  .nav,.scroll-hint,.actions,#toast{display:none}
+  .hero{padding-top:40px}
+  .js .reveal,.js .hero-anim{opacity:1;transform:none;filter:none}
+  .scrub .w{opacity:1}
+  .profile,.contact,.lang,.job.dark{background:#fff;color:#1d1d1f}
+  .profile .more,.contact .lead,.lang p,.job.dark ul{color:#424245}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="Navegação do currículo">
+  <div class="nav-inner">
+    <a class="nav-name" href="#topo">Isaque Costa Lemes</a>
+    <div class="nav-links">
+      <a href="#perfil">Perfil</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#competencias">Competências</a>
+      <a href="#formacao">Formação</a>
+      <a href="#cursos">Cursos</a>
+      <a class="nav-cta" href="#contato">Contato</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="wrap">
+    <p class="eyebrow hero-anim" style="--d:.05s">Mecânica Industrial · Manutenção Eletromecânica</p>
+    <h1 class="hero-anim" style="--d:.15s">Isaque Costa Lemes</h1>
+    <p class="tagline hero-anim" style="--d:.28s">Precisão em cada detalhe. <span class="dim">Confiança em cada manutenção.</span></p>
+    <p class="summary hero-anim" style="--d:.4s">Profissional de manutenção com formação técnica pelo <strong>SENAI</strong> e experiência em manutenção preventiva e corretiva, montagem, desmontagem e diagnóstico de falhas — em <strong>equipamentos de elevação</strong> e <strong>manutenção automotiva</strong>. Atualmente cursando <strong>Engenharia Mecatrônica</strong>.</p>
+    <div class="actions hero-anim" style="--d:.52s">
+      <a class="btn primary" href="https://wa.me/5513991642945?text=Ol%C3%A1%2C%20Isaque!%20Vi%20seu%20curr%C3%ADculo%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">Contato via WhatsApp</a>
+      <a class="btn outline" href="#experiencia">Ver experiência <span class="chev" aria-hidden="true">›</span></a>
+    </div>
+    <div class="contact-line hero-anim" style="--d:.62s">
+      <span>Praia Grande — SP</span>
+      <span>Telefone / WhatsApp: <a href="https://wa.me/5513991642945" target="_blank" rel="noopener">(13) 99164-2945</a></span>
+      <span>E-mail: <a href="mailto:lemesisaquecosta@gmail.com">lemesisaquecosta@gmail.com</a></span>
+    </div>
+  </div>
+
+  <div class="wrap hero-meta">
+    <div class="hero-chips hero-anim" style="--d:.72s">
+      <span class="chip"><span class="dot" aria-hidden="true"></span>Disponibilidade imediata</span>
+      <span class="chip">Praia Grande — SP</span>
+      <span class="chip">CNH categoria B</span>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"></div>
+  </div>
+</header>
+
+<div class="facts-section">
+  <div class="wrap-wide">
+    <dl class="facts">
+      <div class="fact reveal" style="--d:0s">
+        <dt>Turnos, escalas, horas extras e viagens</dt>
+        <dd>Imediata<span>Disponibilidade</span></dd>
+      </div>
+      <div class="fact reveal" style="--d:.08s">
+        <dt>Manutenção industrial e de elevação</dt>
+        <dd>Mecânica e eletromecânica<span>Área de atuação</span></dd>
+      </div>
+      <div class="fact reveal" style="--d:.16s">
+        <dt>Manutenção de Máquinas Industriais</dt>
+        <dd>SENAI<span>Formação técnica</span></dd>
+      </div>
+      <div class="fact reveal" style="--d:.24s">
+        <dt>Espanhol intermediário · Inglês básico</dt>
+        <dd>CNH categoria B<span>Habilitação e idiomas</span></dd>
+      </div>
+    </dl>
+  </div>
+</div>
+
+<section id="perfil" class="profile">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Perfil profissional</p>
+      <h2>Feito para <span class="grad">manter tudo funcionando.</span></h2>
+    </div>
+    <p class="scrub" id="scrubText">Manutenção preventiva e corretiva, montagem, desmontagem, diagnóstico de falhas e manutenção eletromecânica — com o rigor de quem conhece cada componente.</p>
+    <p class="more reveal">Vivência em <strong>manutenção automotiva</strong> e <strong>equipamentos de elevação</strong>, com interesse em manutenção industrial e indústria pesada. Atuação em equipe, leitura de diagramas e uso de instrumentos de medição na rotina de trabalho.</p>
+  </div>
+</section>
+
+<section id="experiencia" class="experience">
+  <div class="wrap-wide">
+    <div class="sec-head center reveal">
+      <p class="kicker">Experiência profissional</p>
+      <h2>Trajetória construída<br>na prática.</h2>
+      <p class="sub">Elevadores, indústria automotiva e aprendizagem no SENAI — frentes diferentes, um mesmo padrão de exigência.</p>
+    </div>
+
+    <div class="jobs">
+      <article class="job dark reveal">
+        <div>
+          <p class="period">jun/2026 — atual</p>
+          <span class="badge"><span class="dot" aria-hidden="true"></span>Em atividade</span>
+        </div>
+        <div>
+          <h3>Auxiliar Técnico de Elevadores</h3>
+          <p class="company">ASTECH Elevadores</p>
+          <ul>
+            <li>Manutenção preventiva e corretiva e modernização de elevadores.</li>
+            <li>Montagem, desmontagem, troca e ajuste de componentes: rolamentos, cabos, polias, freios, máquinas e portas.</li>
+            <li>Diagnóstico de falhas e medições com multímetro.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job reveal">
+        <div><p class="period">fev/2025 — abr/2026</p></div>
+        <div>
+          <h3>Vendedor Técnico / Atuação Técnica</h3>
+          <p class="company">IZ Engenharia / IZ Elevadores</p>
+          <ul>
+            <li>Venda técnica e especificação de soluções; participação em montagens, manutenções e desenvolvimento de projetos.</li>
+            <li>Desenho técnico de plataforma de acessibilidade.</li>
+            <li>Reorganização de rotas de manutenção por endereço e setor.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job reveal">
+        <div><p class="period">jan/2024 — fev/2025</p></div>
+        <div>
+          <h3>Auxiliar de Eletromecânico</h3>
+          <p class="company">BMW Avant</p>
+          <ul>
+            <li>Manutenção preventiva e corretiva automotiva, montagem, desmontagem e diagnóstico de componentes.</li>
+            <li>Uso de ferramentas e instrumentos de medição.</li>
+            <li>Diagnóstico de falhas mecânicas e eletromecânicas.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job reveal">
+        <div><p class="period">2022 — 2023</p></div>
+        <div>
+          <h3>Jovem Aprendiz de Mecânica</h3>
+          <p class="company">ALYA Construtora</p>
+          <ul>
+            <li>Jovem aprendiz vinculado à ALYA Construtora, com formação realizada no SENAI como aluno-empresa.</li>
+            <li>Formação em Mecânico de Manutenção, concluída em 2023.</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="competencias" class="skills">
+  <div class="wrap-wide">
+    <div class="sec-head center reveal">
+      <p class="kicker">Competências técnicas</p>
+      <h2>Domínio de ponta a ponta.</h2>
+      <p class="sub">Da inspeção ao diagnóstico, da bancada ao comando elétrico.</p>
+    </div>
+
+    <div class="comp-grid">
+      <div class="comp reveal" style="--d:0s">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M30.5 6.5a9.5 9.5 0 0 0-9.2 12.3L7 33.1a4.6 4.6 0 1 0 6.5 6.5l14.3-14.3A9.5 9.5 0 0 0 40 16.1l-6.4 6.4-5.9-1.6-1.6-5.9 6.4-6.4a9.5 9.5 0 0 0-2-2.1Z"/></svg></div>
+        <h3>Manutenção</h3>
+        <ul>
+          <li>Manutenção preventiva e corretiva</li>
+          <li>Diagnóstico de falhas</li>
+          <li>Montagem e desmontagem</li>
+          <li>Inspeção e modernização de equipamentos</li>
+        </ul>
+      </div>
+      <div class="comp reveal" style="--d:.08s">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="6.5"/><path d="M24 5v7M24 36v7M5 24h7M36 24h7M10.6 10.6l5 5M32.4 32.4l5 5M37.4 10.6l-5 5M15.6 32.4l-5 5"/></svg></div>
+        <h3>Mecânica</h3>
+        <ul>
+          <li>Rolamentos, eixos e engrenagens</li>
+          <li>Polias, correias e correntes</li>
+          <li>Acoplamentos, mancais e redutores</li>
+          <li>Bombas e máquinas rotativas</li>
+        </ul>
+      </div>
+      <div class="comp reveal" style="--d:0s">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M27 4 10 27h11l-3 17 18-24H24l3-16Z"/></svg></div>
+        <h3>Eletromecânica</h3>
+        <ul>
+          <li>Motores e comandos elétricos</li>
+          <li>Sensores, relés e contatores</li>
+          <li>Inversores e acionamentos</li>
+          <li>Leitura de diagramas elétricos</li>
+        </ul>
+      </div>
+      <div class="comp reveal" style="--d:.08s">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="17" width="38" height="14" rx="3"/><path d="M13 17v6M21 17v8M29 17v6M37 17v8"/></svg></div>
+        <h3>Metrologia e desenho</h3>
+        <ul>
+          <li>Paquímetro e micrômetro</li>
+          <li>Relógio comparador, trena e nível</li>
+          <li>Multímetro</li>
+          <li>Leitura de desenho técnico</li>
+        </ul>
+      </div>
+    </div>
+    <p class="comp-note reveal">Experiência aplicada em equipamentos de elevação (cabos, freios, máquinas e portas) e manutenção automotiva.</p>
+  </div>
+</section>
+
+<section id="formacao" class="education">
+  <div class="wrap-wide">
+    <div class="sec-head reveal">
+      <p class="kicker">Formação acadêmica</p>
+      <h2>Base técnica sólida.<br><span style="color:var(--gray)">Evolução contínua.</span></h2>
+    </div>
+    <div class="rows reveal">
+      <div class="row">
+        <span class="year">2026 — 2031</span>
+        <div>
+          <h3>Engenharia Mecatrônica</h3>
+          <p>UniCesumar · início em ago/2026, previsão de conclusão em 2031</p>
+        </div>
+        <span class="status ongoing">Em curso</span>
+      </div>
+      <div class="row">
+        <span class="year">2024</span>
+        <div>
+          <h3>Técnico em Manutenção de Máquinas Industriais</h3>
+          <p>SENAI</p>
+        </div>
+        <span class="status">Concluído</span>
+      </div>
+      <div class="row">
+        <span class="year">2023</span>
+        <div>
+          <h3>Mecânico de Manutenção</h3>
+          <p>SENAI</p>
+        </div>
+        <span class="status">Concluído</span>
+      </div>
+      <div class="row">
+        <span class="year">2024</span>
+        <div>
+          <h3>Ensino Médio</h3>
+          <p>EE Francisco Martins dos Santos</p>
+        </div>
+        <span class="status">Concluído</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cursos" class="courses">
+  <div class="wrap-wide">
+    <div class="sec-head center reveal">
+      <p class="kicker">Cursos e idiomas</p>
+      <h2>Sempre um passo à frente.</h2>
+      <p class="sub">Segurança, qualidade e melhoria contínua — em formação permanente.</p>
+    </div>
+
+    <div class="course-grid">
+      <div class="course reveal" style="--d:0s">
+        <span class="tag">NR12</span>
+        <h3>Segurança no Trabalho em Máquinas e Equipamentos</h3>
+        <p>Segurança em máquinas e equipamentos</p>
+        <span class="status ongoing">Em formação</span>
+      </div>
+      <div class="course reveal" style="--d:.07s">
+        <span class="tag">FM2S</span>
+        <h3>Yellow Belt — Lean Six Sigma</h3>
+        <p>Melhoria contínua e qualidade de processos</p>
+        <span class="status ongoing">Em formação</span>
+      </div>
+      <div class="course reveal" style="--d:.14s">
+        <span class="tag">SENAI</span>
+        <h3>Gestão de Projetos</h3>
+        <p>Organização e planejamento</p>
+        <span class="status">Curso</span>
+      </div>
+      <div class="course reveal" style="--d:0s">
+        <span class="tag">CAD</span>
+        <h3>SolidWorks</h3>
+        <p>Modelagem 3D e desenho técnico</p>
+        <span class="status ongoing">Em andamento</span>
+      </div>
+      <div class="course reveal" style="--d:.07s">
+        <span class="tag">SENAI</span>
+        <h3>Excel Básico</h3>
+        <p>Planilhas e organização de dados</p>
+        <span class="status">Curso</span>
+      </div>
+      <div class="course reveal" style="--d:.14s">
+        <span class="tag">SENAI</span>
+        <h3>Fundamentos da Segurança do Trabalho</h3>
+        <p>Prevenção de riscos e práticas seguras no ambiente de trabalho</p>
+        <span class="status ongoing">Em andamento</span>
+      </div>
+    </div>
+
+    <div class="langs">
+      <div class="lang reveal" style="--d:0s"><h3>Espanhol</h3><p>Intermediário</p></div>
+      <div class="lang reveal" style="--d:.08s"><h3>Inglês</h3><p>Básico</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="contact">
+  <div class="wrap">
+    <p class="kicker reveal">Contato</p>
+    <h2 class="reveal" style="--d:.08s">Disponível para novas oportunidades em manutenção.</h2>
+    <p class="lead reveal" style="--d:.16s">Disponibilidade imediata para turnos, escalas, horas extras e viagens. Contato direto pelos canais abaixo.</p>
+    <div class="actions reveal" style="--d:.24s">
+      <a class="btn primary" href="https://wa.me/5513991642945?text=Ol%C3%A1%2C%20Isaque!%20Vi%20seu%20curr%C3%ADculo%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">WhatsApp — (13) 99164-2945</a>
+      <a class="btn outline" href="mailto:lemesisaquecosta@gmail.com">Enviar e-mail</a>
+      <button class="btn ghost" id="copyEmail" type="button">Copiar e-mail</button>
+    </div>
+    <div class="contact-details reveal" style="--d:.32s">
+      <div><span>E-mail</span><a href="mailto:lemesisaquecosta@gmail.com">lemesisaquecosta@gmail.com</a></div>
+      <div><span>Localização</span>Praia Grande — SP</div>
+      <div><span>Área</span>Mecânica · Manutenção · Eletromecânica</div>
+      <div><span>Habilitação</span>CNH categoria B</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="line">
+      <span>Isaque Costa Lemes</span>
+      <span>Mecânica Industrial · Manutenção Eletromecânica · Praia Grande — SP</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite">E-mail copiado.</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var items = document.querySelectorAll(".reveal");
+  if(reduced || !("IntersectionObserver" in window)){
+    items.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.08, rootMargin:"0px 0px 8% 0px"});
+    items.forEach(function(el){ io.observe(el); });
+    setTimeout(function(){
+      items.forEach(function(el){ el.classList.add("in"); });
+    }, 6000);
+  }
+
+  var scrub = document.getElementById("scrubText");
+  var words = [];
+  if(scrub && !reduced){
+    var parts = scrub.textContent.trim().split(/\s+/);
+    scrub.textContent = "";
+    parts.forEach(function(word, i){
+      var s = document.createElement("span");
+      s.className = "w";
+      s.textContent = word;
+      scrub.appendChild(s);
+      if(i < parts.length - 1) scrub.appendChild(document.createTextNode(" "));
+      words.push(s);
+    });
+  }
+
+  var nav = document.getElementById("nav");
+  var ticking = false;
+
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset;
+    var vh = window.innerHeight || 1;
+    nav.classList.toggle("scrolled", y > 8);
+    if(!reduced){
+      if(words.length){
+        var sr = scrub.getBoundingClientRect();
+        var p = (vh * .88 - sr.top) / (vh * .62);
+        p = Math.max(0, Math.min(1, p));
+        var lit = Math.round(p * words.length);
+        for(var i = 0; i < words.length; i++){
+          words[i].classList.toggle("lit", i < lit);
+        }
+      }
+    }
+    ticking = false;
+  }
+  function requestTick(){
+    if(!ticking){ ticking = true; window.requestAnimationFrame(onScroll); }
+  }
+  window.addEventListener("scroll", requestTick, {passive:true});
+  window.addEventListener("resize", requestTick);
+  onScroll();
+
+  var toast = document.getElementById("toast"), timer;
+  function showToast(){
+    toast.classList.add("show");
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove("show"); }, 2400);
+  }
+  document.getElementById("copyEmail").addEventListener("click", function(){
+    var email = "lemesisaquecosta@gmail.com";
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(showToast, showToast);
+    } else {
+      showToast();
+    }
+  });
+})();
+</script>
+</body>
+</html>
